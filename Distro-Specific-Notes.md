@@ -18,24 +18,25 @@ Arch Linux stores files in /etc/balance.
 
 Create the file /etc/systemd/system/loadbalance.service with the following contents:
 
-[Unit]
-Description=ISP Load Balancer
-
-[Service]
-ExecStart=/startup.sh
-
-[Install]
-WantedBy=multi-user.target
+    [Unit]
+    Description=ISP Load Balancer
+    
+    [Service]
+    ExecStart=/startup.sh
+    
+    [Install]
+    WantedBy=multi-user.target
 
 Now create /startup.sh with the following contents:
 
     #!/bin/sh
     /usr/bin/perl /usr/bin/site_perl/load_balance.pl
-    /usr/bin/ntpdate -u pool.ntp.org
-    myip="$(dig +short myip.opendns.com @resolver1.opendns.com)"
-    echo "My WAN/Public IP address: ${myip}"
-    dig TXT +short o-o.myaddr.l.google.com @ns1.google.com | awk -F'"' '{ print $2}'
+    #/usr/bin/ntpdate -u pool.ntp.org
+    #myip="$(dig +short myip.opendns.com @resolver1.opendns.com)"
+    #echo "My WAN/Public IP address: ${myip}"
+    #dig TXT +short o-o.myaddr.l.google.com @ns1.google.com | awk -F'"' '{ print $2}'
 
+Note: Only the first two lines are required.
 
 ### Syslog
 
