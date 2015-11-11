@@ -13,3 +13,8 @@ Reference: https://wiki.archlinux.org/index.php/Internet_sharing#Enable_packet_f
 ### File Locations
 
 Arch Linux stores files in /etc/balance.
+
+### Syslog
+
+To see messages that are sent to syslog type the command **journalctl**. 
+Use **journalctl -b0** to only show messages since boot.
