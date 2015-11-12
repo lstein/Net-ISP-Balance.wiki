@@ -41,4 +41,14 @@ Note: Only the first two lines are required.
 ### Syslog
 
 To see messages that are sent to syslog type the command **journalctl**. 
+
 Use **journalctl -b0** to only show messages since boot.
+
+### DHCP Server & PXE (TFTP SERVER)
+
+If your internet load balancer is also responsible for handing out IP addresses, be sure to add the following to the firewall directory. For my setup, I have created the file */etc/balance/firewall/03.dhcp.conf* that allows TFTP and DHCP connections:
+
+    iptables -A INPUT -p udp -m udp --dport 67 -j ACCEPT
+    iptables -A INPUT -p udp -m udp --dport 68 -j ACCEPT
+    iptables -A INPUT -p udp -m udp --dport 69 -j ACCEPT
+    iptables -A INPUT -p tcp --syn --dport 69 -j ACCEPT
